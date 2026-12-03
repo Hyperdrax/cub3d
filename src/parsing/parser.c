@@ -37,29 +37,62 @@ static t_error_code	read_lines_to_list(int fd, t_list **list)
 	return (ERR_OK);
 }
 
+static char	**list_to_arr(t_list *list)
+{
+	int		size;
+	int		i;
+	char	**arr;
+	t_list	*current;
+
+	size = ft_lstsize(list);
+	arr = malloc(sizeof(char *) * (size + 1));
+	if (!arr)
+		return (NULL);
+	i = 0;
+	while (list)
+	{
+		arr[i] = list->content;
+		current = list;
+		list = list->next;
+		free(current);
+		i++;
+	}
+	arr[i] = NULL;
+	return (arr);
+}
+
 /**
  * Open the file with the given name and store the file descriptor in the provided ptr.
  * @param cub_name The name of the file to open
  * @param fd A pointer to an integer where the fd will be stored
  * @return ERR_OK if the file was opened successfully, ERR_FILE_OPEN otherwise
  */
-t_error_code	open_file(int *fd, char *cub_name)
+static t_error_code	open_file(int *fd, char *cub_name)
 {
-	fd = open(cub_name, O_RDONLY);
-	if (fd == -1)
+	*fd = open(cub_name, O_RDONLY);
+	if (*fd == -1)
 		return (ERR_FILE_OPEN);
 	return (ERR_OK);
 }
 
 int	parser(char *cub_name, t_data *data)
 {
-	int		fd;
-	t_list	*raw_data_list;
+	int				fd;
+	t_list			*list;
+	t_error_code	status;
 
 	if (open_file(&fd, cub_name) != ERR_OK)
-		return (ERR_FILE_OPEN);
-
-//...
+		return (err_handler(ERR_FILE_OPEN));
+	list = NULL;
+	status = read_lines_to_list(fd, &list);
 	close(fd);
+	if (status != ERR_OK)
+		return (err_handler(status));
+	data->raw_data = list_to_arr(list);
+	if (!data->raw_data)
+	{
+		ft_lstclear(&list, free);
+		return (err_handler(ERR_ALLOC));
+	}
 	return (0);
 }

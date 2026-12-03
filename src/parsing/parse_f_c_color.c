@@ -3,17 +3,6 @@
 #include "cub3d.h"
 
 /**
- * skips leading whitespaces in a string and returns a ptr to
- * the first non-whitespace char after leading spaces.
- */
-static char	*skip_spaces(char *ptr)
-{
-	while (*ptr && ft_isspace(*ptr))
-		ptr++;
-	return (ptr);
-}
-
-/**
  * Skips leading whitespaces, identifie the type of color in line (F or C) and returns it.
  * If the line does not start with F/C after skipping spaces, returns 0.
  * increment the line pointer to point after the type char.

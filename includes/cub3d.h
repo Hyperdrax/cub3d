@@ -2,7 +2,7 @@
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "libft/libft.h"
+# include "../libft/libft.h"
 # include <fcntl.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -67,9 +67,20 @@ typedef enum e_error_codes
 // parsing
 // parser.c
 int				parser(char *cub_name, t_data *data);
-int				open_file(char *cub_name);
+// parse_f_c_color.c
+t_error_code	parse_f_c_color(char *line, t_data *data);
+char			*skip_spaces(char *ptr);
+// utils.c
+int				ft_isspace(int c);
+char			*skip_spaces(char *ptr);
+
 // checker
 // check.c
 int				check_extension(char *cub_name);
+//errors.c
+int				err_handler(t_error_code err_code);
+// free.c
+void			free_split(char **split);
+
 
 #endif

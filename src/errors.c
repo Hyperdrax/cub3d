@@ -7,7 +7,7 @@
  * @param error_msg The error message to print
  * @return Always returns 1
  */
-int	print_error(char *error_msg)
+static int	print_error(char *error_msg)
 {
 	ft_putstr_fd("Error\n", 2);
 	ft_putstr_fd(error_msg, 2);
@@ -61,6 +61,6 @@ int	err_handler(t_error_code err_code)
 {
 	if (err_code == ERR_OK)
 		return (0);
-	print_error(error_messages(err_code));
+	print_error((char *)error_messages(err_code));
 	return (1);
 }
