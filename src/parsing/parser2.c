@@ -19,16 +19,16 @@ t_error_code	parse_6_elements(t_data *data, int *map_starts)
 			i++;
 			continue ;
 		}
-		else if (ft_strncmp(line, "NO", 2) == 0 && ft_isspace(line[2])
-			|| ft_strncmp(line, "SO", 2) == 0 && ft_isspace(line[2])
-			|| ft_strncmp(line, "WE", 2) == 0 && ft_isspace(line[2])
-			|| ft_strncmp(line, "EA", 2) == 0 && ft_isspace(line[2]))
+		else if ((ft_strncmp(line, "NO", 2) == 0 && ft_isspace(line[2]))
+			|| (ft_strncmp(line, "SO", 2) == 0 && ft_isspace(line[2]))
+			|| (ft_strncmp(line, "WE", 2) == 0 && ft_isspace(line[2]))
+			|| (ft_strncmp(line, "EA", 2) == 0 && ft_isspace(line[2])))
 		{
 			status = parse_texture(line, data);
 			count_elements++;
 		}
-		else if (ft_strncmp(line, "F", 1) == 0 && ft_isspace(line[1])
-			|| ft_strncmp(line, "C", 1) == 0 && ft_isspace(line[1]))
+		else if ((ft_strncmp(line, "F", 1) == 0 && ft_isspace(line[1]))
+			|| (ft_strncmp(line, "C", 1) == 0 && ft_isspace(line[1])))
 		{
 			status = parse_f_c_color(line, data);
 			count_elements++;

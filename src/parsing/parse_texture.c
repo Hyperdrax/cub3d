@@ -20,7 +20,7 @@ static char	*skip_trailing_spaces(char *str)
 	int	len;
 
 	len = ft_strlen(str);
-	while (ft_isspace(str[len - 1]) && len > 0)
+	while (len > 0 && ft_isspace(str[len - 1]))
 		len--;
 	str[len] = '\0';
 	return (str);

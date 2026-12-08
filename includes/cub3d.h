@@ -21,6 +21,7 @@ typedef struct s_rgb
 	int			r;
 	int			g;
 	int			b;
+	int			set_flag;
 }				t_rgb;
 
 typedef struct s_data
@@ -67,9 +68,16 @@ typedef enum e_error_codes
 // parsing
 // parser.c
 int				parser(char *cub_name, t_data *data);
+// parser2.c
+t_error_code	parse_6_elements(t_data *data, int *map_starts);
+
 // parse_f_c_color.c
 t_error_code	parse_f_c_color(char *line, t_data *data);
 char			*skip_spaces(char *ptr);
+// parse_texture.c
+t_error_code	parse_texture(char *line, t_data *data);
+
+
 // utils.c
 int				ft_isspace(int c);
 char			*skip_spaces(char *ptr);

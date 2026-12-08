@@ -75,11 +75,12 @@ static t_error_code	open_file(int *fd, char *cub_name)
 	return (ERR_OK);
 }
 
-int	parser(char *cub_name, t_data *data)
+t_error_code	parser(char *cub_name, t_data *data)
 {
 	int				fd;
 	t_list			*list;
 	t_error_code	status;
+	int				map_start;
 
 	if (open_file(&fd, cub_name) != ERR_OK)
 		return (err_handler(ERR_FILE_OPEN));
@@ -94,5 +95,11 @@ int	parser(char *cub_name, t_data *data)
 		ft_lstclear(&list, free);
 		return (err_handler(ERR_ALLOC));
 	}
+	status = parse_6_elements(data, &map_start);
+	if (status != ERR_OK)
+		return (err_handler(status));
+	status = parse_map(data, map_start);
+	if (status != ERR_OK)
+		return (err_handler(status));
 	return (0);
 }

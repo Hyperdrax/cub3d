@@ -121,28 +121,28 @@ t_error_code	parse_f_c_color(char *line, t_data *data)
 {
 	char			type;
 	int				color[3];
+	t_rgb			*target;
 	t_error_code	status;
 
+	target = NULL;
 	type = identify_type(&line);
 	if (!type)
 		return (ERR_INVALID_COLOR_LINE);
+	if (type == 'F')
+		target = &data->floor_color;
+	else if (type == 'C')
+		target = &data->ceiling_color;
+	if (target->set_flag)
+		return (ERR_DUPLICATE_ELEMENT);
 	status = parse_rgb(line, color);
 	if (status != ERR_OK)
 		return (status);
 	status = check_range(color);
 	if (status != ERR_OK)
 		return (status);
-	if (type == 'F')
-	{
-		data->floor_color.r = color[0];
-		data->floor_color.g = color[1];
-		data->floor_color.b = color[2];
-	}
-	else if (type == 'C')
-	{
-		data->ceiling_color.r = color[0];
-		data->ceiling_color.g = color[1];
-		data->ceiling_color.b = color[2];
-	}
+	target->r = color[0];
+	target->g = color[1];
+	target->b = color[2];
+	target->set_flag = 1;
 	return (ERR_OK);
 }

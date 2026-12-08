@@ -5,7 +5,7 @@
 int	main(int argc, char **argv)
 {
 	t_data	data;
-	//int i = 0;
+	int i = 0;
 
 	if (argc != 2)
 		return (err_handler(ERR_USAGE));
@@ -18,11 +18,11 @@ int	main(int argc, char **argv)
 		{
 			return (1);
 		}
-		//while (data.raw_data[i])
-		//{
-		//	printf("%d: [%s]\n", i, data.raw_data[i]);
-		//	i++;
-		//}
+		while (data.raw_data[i])
+		{
+			printf("%d: [%s]\n", i, data.raw_data[i]);
+			i++;
+		}
 		free_split(data.raw_data);
 	}
 	return (0);
