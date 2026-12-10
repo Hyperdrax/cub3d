@@ -16,3 +16,13 @@ void	free_split(char **split)
 	}
 	free(split);
 }
+
+void	free_data(t_data *data)
+{
+	free_split(data->raw_data);
+	free_split(data->map);
+	free(data->no_tex);
+	free(data->so_tex);
+	free(data->ea_tex);
+	free(data->we_tex);
+}

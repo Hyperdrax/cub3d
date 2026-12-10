@@ -89,6 +89,7 @@ int				check_extension(char *cub_name);
 int				err_handler(t_error_code err_code);
 // free.c
 void			free_split(char **split);
+void			free_data(t_data *data);
 
 
 #endif
