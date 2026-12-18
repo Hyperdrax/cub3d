@@ -70,7 +70,7 @@ static t_error_code	build_map(t_data *data, int map_start)
 		row = malloc(sizeof(char) * (data->width + 1));
 		if (!row)
 		{
-			// free pre-allocated rows
+			data->map[y] = NULL; // Mark the end of the map to avoid freeing uninitialized memory (for free_data())
 			return (ERR_ALLOC);
 		}
 		ft_memset(row, ' ', data->width);
@@ -81,7 +81,7 @@ static t_error_code	build_map(t_data *data, int map_start)
 		y++;
 	}
 	data->map[y] = NULL;
-	retrun (ERR_OK);
+	return (ERR_OK);
 }
 
 static int	check_char(char c)
@@ -106,6 +106,7 @@ static t_error_code	valid_char_and_player(t_data *data)
 	player_count = 0;
 	while (y < data->height)
 	{
+		x = 0;
 		while (x < data->width)
 		{
 			c = data->map[y][x];
@@ -127,12 +128,12 @@ static t_error_code	valid_char_and_player(t_data *data)
 	return (ERR_OK);
 }
 
-static int	check_surrounding_cells(t_data data, int x, int y)
+static int	check_surrounding_cells(t_data *data, int x, int y)
 {
-	if (data.map[y - 1][x] == ' '
-		|| data.map[y + 1][x] == ' '
-		|| data.map[y][x - 1] == ' '
-		|| data.map[y][x + 1] == ' ')
+	if (data->map[y - 1][x] == ' '
+		|| data->map[y + 1][x] == ' '
+		|| data->map[y][x - 1] == ' '
+		|| data->map[y][x + 1] == ' ')
 		return (1);
 	return (0);
 }
@@ -142,23 +143,25 @@ static int	check_surrounding_cells(t_data data, int x, int y)
  * By checking first : all '0' and player positions are not on the edges of the map.
  * Then
  */
-static t_error_code	valid_map(t_data data)
+static t_error_code	valid_map(t_data *data)
 {
 	int	y;
 	int	x;
 
 	y = 0;
 	x = 0;
-	while (y < data.height)
+	while (y < data->height)
 	{
-		while (x < data.width)
+		x = 0;
+		while (x < data->width)
 		{
-			if (data.map[y][x] != '0' && !check_char(data.map[y][x]))
+			if (data->map[y][x] != '0' && !check_char(data->map[y][x]))
 			{
 				x++;
 				continue ;
 			}
-			if (y == 0 || y == data.height - 1 || x == 0 || x == data.width - 1)
+			if (y == 0 || y == data->height - 1
+				|| x == 0 || x == data->width - 1)
 				return (ERR_MAP_NOT_CLOSED);
 			if (check_surrounding_cells(data, x, y))
 				return (ERR_MAP_NOT_CLOSED);
@@ -166,9 +169,26 @@ static t_error_code	valid_map(t_data data)
 		}
 		y++;
 	}
+	return (ERR_OK);
 }
 
 t_error_code	parse_map(t_data *data, int map_starts)
 {
+	t_error_code	status;
+	int				map_end;
 
+	status = check_map_line(data->raw_data, map_starts, &map_end);
+	if (status != ERR_OK)
+		return (status);
+	measure_map(data, map_starts, map_end);
+	status = build_map(data, map_starts);
+	if (status != ERR_OK)
+		return (status);
+	status = valid_char_and_player(data);
+	if (status != ERR_OK)
+		return (status);
+	status = valid_map(data);
+	if (status != ERR_OK)
+		return (status);
+	return (ERR_OK);
 }

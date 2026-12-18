@@ -77,6 +77,8 @@ char			*skip_spaces(char *ptr);
 // parse_texture.c
 t_error_code	parse_texture(char *line, t_data *data);
 
+// parse_map.c
+t_error_code	parse_map(t_data *data, int map_starts);
 
 // utils.c
 int				ft_isspace(int c);

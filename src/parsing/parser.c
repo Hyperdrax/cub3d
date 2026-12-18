@@ -75,7 +75,7 @@ static t_error_code	open_file(int *fd, char *cub_name)
 	return (ERR_OK);
 }
 
-t_error_code	parser(char *cub_name, t_data *data)
+int	parser(char *cub_name, t_data *data)
 {
 	int				fd;
 	t_list			*list;
